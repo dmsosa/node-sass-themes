@@ -1,0 +1,11 @@
+@function themeExists($prop, $tName)
+{
+	@if map-has-key($tV, $prop) {
+		@return (map-has-key(map-get($tv, $prop), $tName));
+	}
+}
+
+@function getTv($prop, $tName)
+{
+	@return map-get(map-get($tV, $prop), $tName);
+}

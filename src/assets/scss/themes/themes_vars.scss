@@ -1,0 +1,39 @@
+$colorMap: (
+	tronLightBlue: #a1fefe,
+	tronDarkBlue: #004242,
+	white: #FFFFFF,
+  	black: #000000,
+	eggplant: #614051,
+	axolotl: #4D6140,
+	thunderbird: #D21D21
+);
+
+$themeNames: ("light", "dark");
+
+$themeLight: (
+	borderDark:      color(tronDarkBlue),
+	borderLight:     color(tronLightBlue),
+	textDark:        color(black),
+	textLight:       color(white),
+	backgroundDark:  color(tronDarkBlue),
+	backgroundLight: color(tronLightBlue)
+);
+
+$themeDark: (
+	borderDark:      color(tronLightBlue),
+	borderLight:     color(tronDarkBlue),
+	textDark:        color(white),
+	textLight:       color(dark),
+	backgroundDark:  color(tronLightBlue),
+	backgroundLight: color(tronDarkBlue)
+);
+
+$themeMaps: (
+	light: $themeLight,
+	dark: $themeDark,
+);
+
+@function get-color($name) {
+	@return map-get($map: $colorMap, $key: $name);
+}
+

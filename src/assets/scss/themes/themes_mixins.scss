@@ -1,0 +1,50 @@
+
+
+@mixin generateThemeVars()
+{
+	@each $tName in $themeNames {
+		@if map-has-key($themeMaps, $tName) {
+			@each $prop, $val in map-get($themeMaps, $tName) {
+				@at-root .theme-#{$tName} {
+					--theme-#{tName}-#{$prop}: #{$val};
+				}
+			}
+		}
+	}
+}
+
+@mixin generateThemeValues()  {
+	@each $tName in $themeNames {
+		$tMap: map-get($themeMaps, $tName);
+		@each $prop, $val in $tMap {
+			@if not map-has-key($tV, $prop) {
+				$tV: map-merge($tV, ( $prop: ($tName: $val ))) !global;
+			}
+			@else {
+				$prevPropMap: map-get($tV, $prop);
+				@if not map-get($prevPropMap, $tName)
+				{
+					$newPropMap: map-merge($prevPropMap, ( $tName: $val ));
+					$tV: map-merge($tV, ( $prop: $newPropMap )) !global;
+				}
+			}
+
+		}
+	}
+}
+
+@mixin themify($cssProp, $prop, $extra)
+{
+	@each $tName in $themeNames {
+		@if (themeExists($prop, $tName)) {
+			$val: getTv($prop, $tName);
+			@at-root .theme-#{$tName} #{&}, [data-theme='theme-#{$tName}'] #{&} {
+				#{$cssProp}: #{$value};
+				#{$cssProp}: var(--theme-#{$tName}-#{$prop}, #{$value});
+			}
+		}
+		@else if $tName != 'dark' and $tName != 'light' {
+			@error "Property #{$prop} does not exist in #{$tName}";
+		}
+	} 
+}
